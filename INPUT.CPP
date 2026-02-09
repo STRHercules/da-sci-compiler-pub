@@ -19,7 +19,6 @@
 
 char				curFile[_MAX_PATH + 1];
 int				curLine;
-InputSource*	curSourceFile;
 StrList*			includePath;
 InputSource*	is;
 InputSource*	theFile;
@@ -57,7 +56,7 @@ InputSource::operator=(
 
 InputFile::InputFile(
 	FILE*	fp,
-	char*	name) :
+	const char*	name) :
 
 	InputSource(newStr(name)),
 	file(fp)
@@ -126,7 +125,7 @@ InputString::incrementPastNewLine(
 
 InputSource*
 OpenFileAsInput(
-	strptr	fileName,
+	const char* fileName,
 	Bool		required)
 {
 	FILE*				file;
@@ -311,45 +310,3 @@ SetInputSource(
 }
 
 ////////////////////////////////////////////////////////////////////////////
-
-static fpos_t	startToken;
-static fpos_t	endToken;
-static fpos_t	startParse;
-
-void
-SetTokenStart()
-{
-	startToken = GetParsePos();
-}
-
-void
-SetParseStart()
-{
-	startParse = startToken;
-}
-
-fpos_t
-GetParseStart()
-{
-	return startParse;
-}
-
-fpos_t
-GetParsePos()
-{
-	return ((InputFile*) is)->lineStart + (long) (is->ptr - inputLine);
-}
-
-fpos_t
-GetTokenEnd()
-{
-	return endToken;
-}
-
-void
-SetTokenEnd()
-{
-	endToken = GetParsePos() - 1;
-}
-
-

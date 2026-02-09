@@ -22,7 +22,7 @@ jmp_buf	recoverBuf;
 
 PNode::PNode(pn_t t) :
 	next(0), child(0), sym(0), val(0), type(t),
-	lineNum(curSourceFile ? curSourceFile->lineNum : 0)
+	lineNum(is ? is->lineNum : 0)
 {
 }
 
@@ -45,9 +45,6 @@ Parse()
 		}
 
 		setjmp(recoverBuf);
-
-		//	set this position in the input stream as the beginning of the parse
-		SetParseStart();
 
 		// The next token must be a keyword.  Dispatch to the appropriate
 		// routines for the keyword.
